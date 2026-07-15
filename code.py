@@ -42,25 +42,48 @@ def update():
             print("press '1' to change the name of the file")
             print("press '2' to append ")
             print("press '3' to overwrite ")
-            a = input("enter your choice :- ")
+            a = int(input("enter your choice :- "))
             if a == 1:
                 newname = input("enter the new name:- ")
-                path2 = Path(newname)
-                if Path(path2).exists:
-                    print("file name already exists")
-                    return
-                else:
-                    Path.rename(newname)
+                new_path = Path(newname)
+                if  not new_path.exists():
+                    path.rename(new_path)
                     print(f"the file named {name} to {newname} ")
+                    
+                    
+                else:
+                    print("file name already exists")
+                    
+            elif a == 2:
+                data = input("type to append :- ")
+                with open(path,"a") as f:
+                    f.write("\n " +  data)
+                print("appended successfully ")
+            elif a == 3:
+                
+                data = input("type to overwrie :- ")
+                with open(path,"a") as f:
+                    f.write( data)
+                print("overwrited successfully")    
+            else:
+                print("error")
 
+        else:
+            print("no file exists")
     except Exception as err:
         print(f"error occurred as {err}")
 
 
 
 def delete():
-    pass
-
+    try:
+        name = input("enter the file name to delete :- ")
+        path = Path(name)
+        if Path(path).exists:
+            Path.unlink(path)
+            print(f"file {name} deleted successfully")
+    except Exception as err:
+        print(f"error occurred as{err}")
 
 print("welcome to file handling ")
 print("press '1' to create a file ")
@@ -77,3 +100,6 @@ elif choice == 2:
 
 elif choice == 3:
     update()
+
+elif choice == 4:
+    delete()
