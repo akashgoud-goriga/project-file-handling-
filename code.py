@@ -22,7 +22,7 @@ def read():
     try:
         name = input("enter the file name to read :- ")
         path = Path(name)
-        if Path(name).exists:
+        if Path(path).exists:
             with open(path,"r") as f:
                 data2 = f.read()
                 print(f"the content of the file is \n {data2}")
@@ -35,7 +35,27 @@ def read():
 
 
 def update():
-    pass
+    try:
+        name = input("enter the file name to update :- ")
+        path = Path(name)
+        if Path(name).exists:
+            print("press '1' to change the name of the file")
+            print("press '2' to append ")
+            print("press '3' to overwrite ")
+            a = input("enter your choice :- ")
+            if a == 1:
+                newname = input("enter the new name:- ")
+                path2 = Path(newname)
+                if Path(path2).exists:
+                    print("file name already exists")
+                    return
+                else:
+                    Path.rename(newname)
+                    print(f"the file named {name} to {newname} ")
+
+    except Exception as err:
+        print(f"error occurred as {err}")
+
 
 
 def delete():
@@ -54,3 +74,6 @@ if choice == 1:
 
 elif choice == 2:
     read()
+
+elif choice == 3:
+    update()
