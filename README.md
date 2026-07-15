@@ -1,5 +1,5 @@
 # project-file-handling-
-<p> This project is based on the CURD principe.which means create,update,read,delete.ths projects enable us to create, read , update and delete the file</p>
+<p> This project is based on the CURD principe.which means create,update,read,delete.this projects enable us to create, read , update and delete the file</p>
 <hr>
 the code is written by me using python and the UI is generated with the help of gemini.
 
