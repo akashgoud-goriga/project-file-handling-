@@ -19,7 +19,19 @@ def create():
 
 
 def read():
-    pass
+    try:
+        name = input("enter the file name to read :- ")
+        path = Path(name)
+        if Path(name).exists:
+            with open(path,"r") as f:
+                data2 = f.read()
+                print(f"the content of the file is \n {data2}")
+        else:
+            print(f"no file named {path}.")
+    except Exception as err:
+        print(f"error occurred as {err}")
+
+    
 
 
 def update():
@@ -39,3 +51,6 @@ print("press '4' to delete the file ")
 choice = int(input("enter your choice :- "))
 if choice == 1:
     create()
+
+elif choice == 2:
+    read()
